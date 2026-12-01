@@ -13,6 +13,7 @@ import {
 import { StorybookFrameDecor } from './decor/StorybookFrameDecor';
 import { HeartConstellationMap } from './map/HeartConstellationMap';
 import { GrandFinaleLoveAnimation } from './map/GrandFinaleLoveAnimation';
+import { CouplesQuestionGame } from './game/CouplesQuestionGame';
 import {
   INITIAL_MAP_PROGRESS,
   subscribeMapProgress,
@@ -21,7 +22,7 @@ import {
 
 gsap.registerPlugin(useGSAP);
 
-type StageViewMode = 'film' | 'map' | 'finale';
+type StageViewMode = 'film' | 'map' | 'finale' | 'questions';
 
 export function ShortFilmStage() {
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -836,7 +837,17 @@ export function ShortFilmStage() {
         )}
 
         {viewMode === 'finale' && (
-          <GrandFinaleLoveAnimation onBackToMap={() => setViewMode('map')} />
+          <GrandFinaleLoveAnimation
+            onBackToMap={() => setViewMode('map')}
+            onOpenQuestionsGame={() => setViewMode('questions')}
+          />
+        )}
+
+        {viewMode === 'questions' && (
+          <CouplesQuestionGame
+            onBackToFinale={() => setViewMode('finale')}
+            onBackToMap={() => setViewMode('map')}
+          />
         )}
       </div>
 

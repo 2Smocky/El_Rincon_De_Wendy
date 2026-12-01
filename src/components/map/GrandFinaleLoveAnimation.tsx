@@ -6,6 +6,7 @@ gsap.registerPlugin(useGSAP);
 
 interface GrandFinaleLoveAnimationProps {
   onBackToMap: () => void;
+  onOpenQuestionsGame: () => void;
 }
 
 const BLOOMING_FLOWERS = [
@@ -42,6 +43,7 @@ const RISING_HEARTS = [
 
 export function GrandFinaleLoveAnimation({
   onBackToMap,
+  onOpenQuestionsGame,
 }: GrandFinaleLoveAnimationProps) {
   const finaleRef = useRef<HTMLDivElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
@@ -353,7 +355,20 @@ export function GrandFinaleLoveAnimation({
         <div className="grand-finale-actions">
           <button
             type="button"
-            className="password-submit-btn grand-finale-primary"
+            className="password-submit-btn grand-finale-primary grand-finale-game-btn"
+            onClick={onOpenQuestionsGame}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 20.5 C12 20.5 3.5 14.8 3.5 9.2 C3.5 6.3 5.8 4 8.7 4 C10.4 4 11.4 4.9 12 6.2 C12.6 4.9 13.6 4 15.3 4 C18.2 4 20.5 6.3 20.5 9.2 C20.5 14.8 12 20.5 12 20.5 Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span>Juego de preguntas</span>
+          </button>
+          <button
+            type="button"
+            className="replay-story-btn"
             onClick={onBackToMap}
           >
             Volver al Mapa del Corazón

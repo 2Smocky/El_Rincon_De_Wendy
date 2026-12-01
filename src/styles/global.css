@@ -1139,7 +1139,684 @@ input {
   min-height: 44px;
 }
 
+.grand-finale-game-btn {
+  background: linear-gradient(135deg, #c85a6e 0%, #b44358 55%, #c9963b 100%);
+  box-shadow: 0 12px 24px -8px rgba(163, 62, 83, 0.52);
+}
+
+/* ---------------- Couples Question Game ---------------- */
+.questions-game-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  z-index: 18;
+  padding: clamp(4.2rem, 8vh, 5.5rem) 1rem 3.5rem;
+}
+
+.questions-game-shell {
+  width: min(780px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.qgame-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.qgame-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.qgame-back-pill {
+  min-height: 38px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  background: rgba(255, 250, 244, 0.9);
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.qgame-back-pill:hover {
+  border-color: var(--rose-accent);
+  color: var(--ink-primary);
+  background: #fffaf4;
+}
+
+.qgame-mode-badge {
+  padding: 0.34rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(200, 90, 110, 0.12);
+  color: var(--rose-deep);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.qgame-card {
+  background: rgba(255, 250, 244, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--border-warm);
+  border-radius: 24px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--shadow-paper);
+}
+
+.qgame-lobby-card,
+.qgame-handoff-card {
+  text-align: center;
+}
+
+.qgame-handoff-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.qgame-eyebrow {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(201, 150, 59, 0.16);
+  color: #7c5615;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.qgame-title {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  line-height: 1.12;
+  color: var(--ink-primary);
+}
+
+.qgame-subtitle {
+  margin: 0.55rem auto 1.15rem;
+  max-width: 54ch;
+  font-family: var(--font-display);
+  font-size: 1.03rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.qgame-mode-switcher {
+  display: inline-flex;
+  padding: 0.28rem;
+  border-radius: 999px;
+  background: rgba(110, 71, 79, 0.08);
+  border: 1px solid rgba(110, 71, 79, 0.16);
+  gap: 0.25rem;
+  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.qgame-mode-tab {
+  min-height: 38px;
+  padding: 0.42rem 0.95rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.qgame-mode-tab.is-active {
+  background: #fffaf4;
+  color: var(--rose-deep);
+  box-shadow: 0 4px 10px -4px rgba(59, 35, 40, 0.22);
+}
+
+.qgame-section-label {
+  margin: 0 0 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.qgame-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.qgame-role-card {
+  min-height: 74px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-warm);
+  background: #fffdf9;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.qgame-role-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--rose-accent);
+}
+
+.qgame-role-card.is-selected {
+  border-color: var(--rose-deep);
+  background: rgba(200, 90, 110, 0.08);
+  box-shadow: 0 10px 22px -12px rgba(163, 62, 83, 0.45);
+}
+
+.qgame-role-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.qgame-role-info strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--ink-primary);
+}
+
+.qgame-role-info span {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.qgame-partner-name-field {
+  max-width: 340px;
+  margin: 0 auto 0.75rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.qgame-partner-name-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.qgame-partner-name-field input {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-warm);
+  background: #fffdf9;
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+}
+
+.qgame-primary-btn {
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.qgame-primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.qgame-alert {
+  margin: 0.5rem 0 0.85rem;
+  padding: 0.78rem 1rem;
+  border-radius: 14px;
+  background: rgba(201, 150, 59, 0.15);
+  border: 1px solid rgba(201, 150, 59, 0.42);
+  color: #6b4710;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.qgame-alert p {
+  margin: 0 0 0.35rem;
+}
+
+.qgame-inline-link {
+  border: none;
+  background: transparent;
+  padding: 0.25rem 0.5rem;
+  color: var(--rose-deep);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.qgame-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.qgame-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.qgame-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(110, 71, 79, 0.14);
+  overflow: hidden;
+}
+
+.qgame-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rose-accent) 0%, var(--gold-warm) 100%);
+  transition: width 350ms ease;
+}
+
+.qgame-question-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.qgame-player-pill,
+.qgame-status-chip {
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  background: rgba(110, 71, 79, 0.08);
+  color: var(--ink-muted);
+}
+
+.qgame-status-chip.is-ready {
+  background: rgba(201, 150, 59, 0.2);
+  color: #7c5615;
+  font-weight: 700;
+}
+
+.qgame-question-title {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 3vw, 1.72rem);
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.qgame-answer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.qgame-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.qgame-choice-chip {
+  min-height: 52px;
+  padding: 0.72rem 0.95rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-warm);
+  background: #fffdf9;
+  color: var(--ink-primary);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.qgame-choice-chip:hover {
+  border-color: var(--rose-accent);
+  transform: translateY(-1px);
+}
+
+.qgame-choice-chip.is-selected {
+  border-color: var(--rose-deep);
+  background: linear-gradient(180deg, rgba(207, 101, 121, 0.16) 0%, rgba(200, 90, 110, 0.1) 100%);
+  color: var(--rose-deep);
+  box-shadow: 0 8px 18px -10px rgba(163, 62, 83, 0.45);
+}
+
+.qgame-note-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.qgame-note-field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.qgame-note-field textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 86px;
+  padding: 0.72rem 0.9rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-warm);
+  background: #fffdf9;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.qgame-char-count {
+  align-self: flex-end;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.qgame-waiting-box {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-radius: 18px;
+  background: rgba(244, 230, 216, 0.45);
+  border: 1px dashed rgba(200, 90, 110, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.qgame-waiting-heart {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.qgame-waiting-box h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: var(--ink-primary);
+}
+
+.qgame-waiting-box p {
+  margin: 0 0 0.4rem;
+  max-width: 44ch;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.qgame-reveal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.qgame-match-banner {
+  align-self: center;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(201, 150, 59, 0.2);
+  border: 1px solid rgba(201, 150, 59, 0.45);
+  color: #785112;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.qgame-reveal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.qgame-answer-card {
+  padding: 1rem;
+  border-radius: 18px;
+  border: 1.5px solid var(--border-warm);
+  background: #fffdf9;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.qgame-answer-card--wendy {
+  border-color: rgba(200, 90, 110, 0.38);
+}
+
+.qgame-answer-card--partner {
+  border-color: rgba(201, 150, 59, 0.42);
+}
+
+.qgame-answer-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.qgame-answer-head strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+
+.qgame-reaction-pill {
+  display: inline-block;
+  margin-top: 0.12rem;
+  font-size: 0.92rem;
+}
+
+.qgame-answer-choice {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--rose-deep);
+}
+
+.qgame-answer-note {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+.qgame-talk-box {
+  padding: 0.85rem 1.05rem;
+  border-radius: 16px;
+  background: rgba(244, 230, 216, 0.6);
+  border-left: 4px solid var(--gold-warm);
+}
+
+.qgame-talk-box strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #785112;
+  margin-bottom: 0.2rem;
+}
+
+.qgame-talk-box p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.qgame-reactions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  flex-wrap: wrap;
+}
+
+.qgame-reaction-btn {
+  min-height: 40px;
+  padding: 0.35rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  background: #fffdf9;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.qgame-reaction-btn.is-selected {
+  border-color: var(--rose-deep);
+  background: rgba(200, 90, 110, 0.14);
+  color: var(--rose-deep);
+}
+
+.qgame-next-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.qgame-summary-card {
+  text-align: center;
+}
+
+.qgame-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  text-align: left;
+  margin-bottom: 1.25rem;
+}
+
+.qgame-highlight-box {
+  padding: 0.9rem;
+  border-radius: 16px;
+  background: #fffdf9;
+  border: 1px solid var(--border-warm);
+}
+
+.qgame-highlight-box h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--rose-deep);
+}
+
+.qgame-highlight-box p {
+  margin: 0.25rem 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.qgame-journal-list {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.qgame-journal-heading {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink-primary);
+}
+
+.qgame-journal-item {
+  padding: 0.8rem 0.95rem;
+  border-radius: 14px;
+  background: rgba(255, 253, 249, 0.85);
+  border: 1px solid rgba(110, 71, 79, 0.16);
+}
+
+.qgame-journal-question {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.qgame-journal-question span {
+  color: var(--rose-deep);
+}
+
+.qgame-journal-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.qgame-journal-answers em {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  color: var(--ink-primary);
+}
+
+.qgame-summary-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 640px) {
+  .questions-game-screen {
+    padding: 7.8rem 0.75rem 3.2rem;
+  }
+
+  .qgame-role-grid,
+  .qgame-choices-grid,
+  .qgame-reveal-grid,
+  .qgame-highlights-grid,
+  .qgame-journal-answers {
+    grid-template-columns: 1fr;
+  }
+
   .heart-map-header {
     max-width: 100%;
     padding-top: 5.5rem;

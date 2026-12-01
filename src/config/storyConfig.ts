@@ -5,6 +5,7 @@
  */
 
 export const HER_NAME = 'Wendy';
+export const PARTNER_NAME = 'Juan';
 
 /**
  * Fecha y hora de inicio de su relación (formato ISO local).

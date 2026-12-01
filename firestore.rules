@@ -19,6 +19,18 @@ rules_version = '2';
 //   - finaleUnlocked: bool (required)
 //   - updatedAt: timestamp | string (required; timestamp / serverTimestamp or string <= 64 chars)
 //
+// Collection: juego_preguntas_wendy
+// Document ID: 'sesion_actual' (single shared couple question game state document)
+// Fields:
+//   - status: string (required; 'lobby' | 'playing' | 'completed')
+//   - currentIndex: int (required; 0 <= currentIndex <= 12)
+//   - partnerName: string (required; length 1..32)
+//   - presence: map (required; only keys ['wendy', 'partner'], both bool)
+//   - answers: map (required; max 12 entries)
+//   - readyNext: map (required; only keys ['wendy', 'partner'], both bool)
+//   - sessionNumber: int (required; 1 <= sessionNumber <= 1000; non-decreasing on update)
+//   - updatedAt: timestamp | string (required; timestamp / serverTimestamp or string <= 64 chars)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -109,6 +121,56 @@ service cloud.firestore {
           newData.unlocked == true);
     }
 
+    function isValidJuegoPreguntas(data) {
+      return hasOnlyAllowedFields(data, [
+          'status',
+          'currentIndex',
+          'partnerName',
+          'presence',
+          'answers',
+          'readyNext',
+          'sessionNumber',
+          'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'status',
+          'currentIndex',
+          'partnerName',
+          'presence',
+          'answers',
+          'readyNext',
+          'sessionNumber',
+          'updatedAt'
+        ]) &&
+        data.status in ['lobby', 'playing', 'completed'] &&
+        data.currentIndex is int &&
+        data.currentIndex >= 0 &&
+        data.currentIndex <= 12 &&
+        isValidString(data.partnerName, 1, 32) &&
+        data.presence is map &&
+        hasOnlyAllowedFields(data.presence, ['wendy', 'partner']) &&
+        hasRequiredFields(data.presence, ['wendy', 'partner']) &&
+        data.presence.wendy is bool &&
+        data.presence.partner is bool &&
+        data.readyNext is map &&
+        hasOnlyAllowedFields(data.readyNext, ['wendy', 'partner']) &&
+        hasRequiredFields(data.readyNext, ['wendy', 'partner']) &&
+        data.readyNext.wendy is bool &&
+        data.readyNext.partner is bool &&
+        data.answers is map &&
+        data.answers.size() <= 12 &&
+        data.sessionNumber is int &&
+        data.sessionNumber >= 1 &&
+        data.sessionNumber <= 1000 &&
+        isValidTimestampOrString(data.updatedAt);
+    }
+
+    function isValidJuegoPreguntasTransition(newData, oldData) {
+      return !('sessionNumber' in oldData) ||
+        !(oldData.sessionNumber is int) ||
+        newData.sessionNumber >= oldData.sessionNumber;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -130,6 +192,18 @@ service cloud.firestore {
         isValidProgresoEstado(request.resource.data) &&
         isValidProgresoTransition(request.resource.data, resource.data);
       allow delete: if false;
+    }
+
+    // Single shared couple question game document ('sesion_actual')
+    match /juego_preguntas_wendy/{docId} {
+      allow get: if docId == 'sesion_actual';
+      allow list: if false;
+      allow delete: if false;
+      allow create: if docId == 'sesion_actual' &&
+        isValidJuegoPreguntas(request.resource.data);
+      allow update: if docId == 'sesion_actual' &&
+        isValidJuegoPreguntas(request.resource.data) &&
+        isValidJuegoPreguntasTransition(request.resource.data, resource.data);
     }
 
     // Default deny all other collections and subcollections
